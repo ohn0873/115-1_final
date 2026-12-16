@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>發現袋子｜市場袋探險</title>
+
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/bag.css" />
+  </head>
+
+  <body>
+    <section
+      id="instructionsScreen"
+      class="instructions-screen"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="instructionsTitle"
+    >
+      <div class="instructions-panel">
+        <p class="mission-kicker">MISSION</p>
+        <h1 id="instructionsTitle" class="mission-objective">
+          收集 <span id="missionTarget">10</span> 個塑膠袋
+        </h1>
+        <p class="mission-time"><span aria-hidden="true">⏱</span> 5 秒</p>
+        <button id="startChallengeBtn" type="button">我知道了，開始準備</button>
+      </div>
+    </section>
+
+    <div id="readyScreen" class="ready-screen hidden" role="status">
+      <div>
+        <p>準備好了嗎？</p>
+        <strong id="readyCountdown" class="ready-countdown">3</strong>
+      </div>
+    </div>
+
+    <div
+      id="failureScreen"
+      class="failure-screen hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="failureTitle"
+    >
+      <div class="failure-panel">
+        <h1 id="failureTitle">時間到！</h1>
+        <p>你沒有在限制時間內收集完所有袋子</p>
+        <button id="retryChallengeBtn" type="button">再挑戰一次！</button>
+      </div>
+    </div>
+
+    <header class="bag-header">
+      <div class="bag-discovery-mark">發現</div>
+
+      <div class="bag-header-title">
+        <p class="bag-header-kicker">市場袋探險 · 隱藏發現</p>
+
+        <h1 id="stall-name"></h1>
+
+        <p>發現了一個市場袋！</p>
+      </div>
+    </header>
+
+    <main class="bag-game">
+      <div class="bag-challenge" id="bagChallenge">
+        <div class="challenge-status" aria-live="polite">
+          <span
+            >點擊次數
+            <strong
+              ><span id="tapCount">0</span> /
+              <span id="tapTargetDisplay">10</span></strong
+            >
+          </span>
+          <span
+            >剩餘時間 <strong><span id="timeLeft">5.0</span> 秒</strong></span
+          >
+        </div>
+
+        <div
+          class="tap-progress"
+          role="progressbar"
+          aria-label="袋子點擊進度"
+          aria-valuemin="0"
+          aria-valuemax="10"
+          aria-valuenow="0"
+        >
+          <span id="tapProgress"></span>
+        </div>
+
+        <button
+          class="bag-area"
+          id="originalBag"
+          type="button"
+          aria-label="連續點擊原始袋子"
+          disabled
+          onclick="tapBag()"
+        >
+          <img id="bag-img" src="" alt="原始市場袋" />
+          <img
+            id="transformedBag"
+            class="transformed-bag"
+            src=""
+            alt="重新設計的塑膠袋"
+          />
+        </button>
+
+        <p class="challenge-message" id="challengeMessage" aria-live="polite">
+          準備好了嗎？
+        </p>
+      </div>
+
+      <section id="result" class="result hidden">
+        <h2>成功解鎖新樣貌！</h2>
+
+        <div class="change-area">
+          <div class="bag-show">
+            <img id="original-img" src="" alt="原始市場袋設計" />
+          </div>
+
+          <div class="change-arrow" aria-hidden="true">→</div>
+
+          <div class="bag-show redesign">
+            <img id="design-img" src="" alt="重新設計的塑膠袋" />
+          </div>
+        </div>
+
+        <p id="concept"></p>
+
+        <button type="button" onclick="collectBag()">回到市場</button>
+      </section>
+    </main>
+
+    <script src="js/bag.js"></script>
+  </body>
+</html>

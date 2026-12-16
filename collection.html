@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>市場袋收藏｜市場袋探險</title>
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/collection.css" />
+  </head>
+
+  <body id="collection-page">
+    <div
+      id="loadingScreen"
+      class="loading-screen hidden"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="loading-panel">
+        <span class="loading-spinner" aria-hidden="true"></span>
+        <p class="loading-title">NOW LOADING</p>
+        <p class="loading-copy">正在返回首頁</p>
+      </div>
+    </div>
+
+    <main class="reuse-page">
+      <section class="reuse-panel" aria-labelledby="collection-title">
+        <p class="reuse-kicker">四攤位袋子收集完成</p>
+        <h1 id="collection-title">市場袋收藏</h1>
+        <p class="reuse-lead">這是你重新設計的市場袋收藏。</p>
+
+        <section class="bag-collection" aria-label="四款重新設計的市場袋">
+          <div class="bag-collection-grid">
+            <button class="collection-item" type="button" data-bag="vegetable">
+              <img
+                src="img/vegetable-redesign.png"
+                alt="蔬菜攤重新設計的袋子"
+              />
+              <span>蔬菜攤</span>
+              <small>查看詳細</small>
+            </button>
+
+            <button class="collection-item" type="button" data-bag="fish">
+              <img src="img/fish-redesign.png" alt="魚攤重新設計的袋子" />
+              <span>魚攤</span>
+              <small>查看詳細</small>
+            </button>
+
+            <button class="collection-item" type="button" data-bag="pork">
+              <img src="img/pork-redesign.png" alt="豬肉攤重新設計的袋子" />
+              <span>豬肉攤</span>
+              <small>查看詳細</small>
+            </button>
+
+            <button class="collection-item" type="button" data-bag="fruit">
+              <img src="img/fruit-redesign.png" alt="水果攤重新設計的袋子" />
+              <span>水果攤</span>
+              <small>查看詳細</small>
+            </button>
+          </div>
+        </section>
+
+        <dialog id="bagDetailDialog" class="bag-detail-dialog">
+          <button
+            id="closeBagDetailBtn"
+            class="bag-detail-close"
+            type="button"
+            aria-label="關閉袋子詳細內容"
+          >
+            ×
+          </button>
+          <img id="bagDetailImage" src="" alt="" />
+          <h2 id="bagDetailTitle"></h2>
+          <p id="bagDetailConcept"></p>
+        </dialog>
+
+        <a id="resetReuseBtn" href="index.html">回到首頁重新探險</a>
+      </section>
+    </main>
+
+    <script src="js/collection.js"></script>
+  </body>
+</html>
