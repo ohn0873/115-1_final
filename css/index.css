@@ -1,0 +1,447 @@
+.floating-bags {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 1;
+
+  pointer-events: none;
+}
+
+.floating-bag {
+  position: absolute;
+
+  width: clamp(90px, 11vw, 150px);
+
+  height: auto;
+
+  object-fit: contain;
+
+  filter: drop-shadow(0 12px 10px rgba(112, 72, 47, 0.18));
+
+  opacity: 0.92;
+
+  animation: homeBagFloat 5s ease-in-out infinite;
+}
+
+.floating-vegetable {
+  top: 9%;
+
+  left: 7%;
+
+  transform: rotate(-8deg);
+}
+
+.floating-fish {
+  top: 12%;
+
+  right: 8%;
+
+  animation-delay: -1.2s;
+
+  transform: rotate(7deg);
+}
+
+.floating-pork {
+  bottom: 9%;
+
+  left: 9%;
+
+  animation-delay: -2.4s;
+
+  transform: rotate(6deg);
+}
+
+.floating-fruit {
+  right: 10%;
+
+  bottom: 8%;
+
+  animation-delay: -3.6s;
+
+  transform: rotate(-6deg);
+}
+
+@keyframes homeBagFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -18px;
+  }
+}
+
+@media (max-width: 700px) {
+  .floating-bag {
+    width: clamp(70px, 18vw, 100px);
+  }
+
+  .floating-vegetable {
+    top: 5%;
+    left: 3%;
+  }
+
+  .floating-fish {
+    top: 7%;
+    right: 3%;
+  }
+
+  .floating-pork {
+    bottom: 4%;
+    left: 4%;
+  }
+
+  .floating-fruit {
+    bottom: 5%;
+    right: 4%;
+  }
+}
+
+/* Hero */
+
+.hero {
+  height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding: 30px;
+}
+
+.hero-box {
+  width: 700px;
+
+  max-width: 90%;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(111, 82, 50, 0.018) 0 1px,
+      transparent 1px 4px
+    ),
+    rgba(255, 252, 244, 0.94);
+
+  backdrop-filter: blur(10px);
+
+  border-radius: 28px;
+
+  padding: 70px;
+
+  text-align: center;
+
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.sub-title {
+  color: #8a5b36;
+
+  letter-spacing: 3px;
+
+  margin-bottom: 15px;
+
+  font-size: 18px;
+}
+
+.hero h1 {
+  font-family: "Noto Serif TC", serif;
+
+  font-size: 72px;
+
+  color: #c23a2b;
+
+  margin-bottom: 30px;
+}
+
+.description {
+  line-height: 2.1;
+
+  color: #555;
+
+  margin-bottom: 45px;
+}
+
+.bag-question {
+  max-width: 760px;
+
+  width: 100%;
+
+  margin: 0 auto;
+}
+
+.question-page {
+  min-height: 100vh;
+
+  display: grid;
+
+  place-items: center;
+
+  padding: 30px;
+}
+
+.question-page .bag-question {
+  padding: 70px 55px;
+
+  border: 4px solid #70482f;
+
+  border-radius: 8px;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(111, 82, 50, 0.035) 0 1px,
+      transparent 1px 5px
+    ),
+    rgba(255, 250, 240, 0.96);
+
+  box-shadow:
+    0 16px 0 #b89a65,
+    0 30px 50px rgba(92, 65, 38, 0.16);
+
+  text-align: center;
+}
+
+.question-page .bag-question h1 {
+  color: #70482f;
+
+  font-family: "Noto Serif TC", serif;
+
+  font-size: 45px;
+
+  line-height: 1.45;
+
+  margin: 12px auto 16px;
+}
+
+.question-kicker {
+  color: #8a5b36;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  margin-bottom: 14px;
+}
+
+.bag-question h2 {
+  max-width: 580px;
+
+  margin: 0 auto 16px;
+
+  color: #70482f;
+
+  font-family: "Noto Serif TC", serif;
+
+  font-size: 38px;
+
+  line-height: 1.45;
+}
+
+.question-copy {
+  color: #666;
+
+  line-height: 1.8;
+
+  margin-bottom: 24px;
+}
+
+.answer-list {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 16px;
+}
+
+.answer-btn {
+  min-width: 130px;
+
+  padding: 13px 28px;
+
+  border: 2px solid #c23a2b;
+
+  border-radius: 999px;
+
+  background: white;
+
+  color: #c23a2b;
+
+  font-size: 18px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.25s;
+}
+
+.answer-btn:hover,
+.answer-btn:focus-visible,
+.answer-btn.selected {
+  background: #c23a2b;
+
+  color: white;
+}
+
+.answer-result {
+  min-height: 28px;
+
+  margin-top: 22px;
+
+  color: #70482f;
+
+  font-weight: 400;
+}
+
+/* Start Button */
+
+#startBtn {
+  background: #c23a2b;
+
+  color: white;
+
+  border: none;
+
+  padding: 18px 55px;
+
+  border-radius: 999px;
+
+  font-size: 20px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.35s;
+}
+
+#startBtn:hover,
+#startBtn:focus-visible {
+  transform: translateY(-5px);
+
+  box-shadow: 0 15px 25px rgba(194, 58, 43, 0.3);
+}
+
+#bagStartBtn {
+  margin-top: 12px;
+
+  padding: 16px 38px;
+
+  border: none;
+
+  border-radius: 999px;
+
+  background: #c23a2b;
+
+  color: white;
+
+  font-size: 18px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+#bagStartBtn:hover,
+#bagStartBtn:focus-visible {
+  transform: translateY(-4px);
+
+  box-shadow: 0 12px 20px rgba(194, 58, 43, 0.25);
+}
+
+/* Mission preview styles removed: today's task section is not displayed. */
+
+#marketBtn {
+  margin-top: 45px;
+
+  padding: 16px 38px;
+
+  border: 2px solid #c23a2b;
+
+  border-radius: 999px;
+
+  background: transparent;
+
+  color: #c23a2b;
+
+  font-size: 18px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+#marketBtn:hover,
+#marketBtn:focus-visible {
+  background: #c23a2b;
+
+  color: white;
+}
+
+/* Mission */
+
+.preview {
+  padding: 100px 10%;
+
+  text-align: center;
+}
+
+.preview h2 {
+  font-family: "Noto Serif TC", serif;
+
+  color: #c23a2b;
+
+  font-size: 42px;
+
+  margin-bottom: 50px;
+}
+
+.mission-list {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 25px;
+}
+
+.mission-card {
+  background: white;
+
+  padding: 35px;
+
+  border: 0;
+
+  border-radius: 20px;
+
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+  font-family: inherit;
+}
+
+.mission-card:hover {
+  transform: translateY(-10px);
+}
+
+.mission-card {
+  font-size: 60px;
+}
+
+.mission-card p {
+  margin-top: 20px;
+
+  font-size: 20px;
+
+  color: #444;
+}
